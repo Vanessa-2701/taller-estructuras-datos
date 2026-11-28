@@ -1,0 +1,38 @@
+#!/bin/python3
+
+import math
+import os
+import random
+import re
+import sys
+
+def largestRectangle(h):
+    # Pila monotona creciente: guarda pares (indice_inicio, altura)
+    pila = []
+    mejor = 0
+
+    # Se agrega una altura 0 al final para vaciar la pila
+    h = h + [0]
+
+    for i, altura in enumerate(h):
+        inicio = i
+        while pila and pila[-1][1] >= altura:
+            idx, alt = pila.pop()
+            mejor = max(mejor, alt * (i - idx))
+            inicio = idx
+        pila.append((inicio, altura))
+
+    return mejor
+
+if __name__ == '__main__':
+    fptr = open(os.environ['OUTPUT_PATH'], 'w')
+
+    n = int(input().strip())
+
+    h = list(map(int, input().rstrip().split()))
+
+    result = largestRectangle(h)
+
+    fptr.write(str(result) + '\n')
+
+    fptr.close()
